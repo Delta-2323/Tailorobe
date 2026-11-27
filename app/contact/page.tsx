@@ -142,7 +142,7 @@ export default function Contact() {
                   <h4 className="font-semibold mb-1">Call Us</h4>
 
                   <a
-                    href="tel:0414053773"
+                    href="tel:0414053773 | 0411491154"
                     className="text-muted-foreground hover:text-accent transition-colors"
                   >
                     0414 053 773

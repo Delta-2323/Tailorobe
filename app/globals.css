@@ -91,3 +91,53 @@
     @apply bg-clip-text text-transparent bg-gradient-to-r from-[#c9a85c] to-[#e6d08c];
   }
 }
+@keyframes blackFridayBounce {
+  0% {
+    transform: translateX(-400px);
+  }
+  50% {
+    transform: translateX(400px);
+  }
+  100% {
+    transform: translateX(-400px);
+  }
+}
+
+.black-friday-moving {
+  display: inline-block;
+  animation: blackFridayBounce 10s ease-in-out infinite;
+}
+/* Top Bar Layout */
+.top-bar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: 24px;
+}
+
+.top-bar-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.top-bar-sale {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.top-bar-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+  white-space: nowrap;
+}

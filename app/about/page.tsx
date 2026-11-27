@@ -146,7 +146,7 @@ export default function About() {
                 <Phone className="text-accent mt-0.5 flex-shrink-0" size={20} />
                 <div className="text-left">
                   <p className="font-semibold text-foreground mb-1">Phone</p>
-                  <a href="tel:0414053773" className="hover:text-accent transition-colors">0414 053 773</a>
+                  <a href="tel:0414053773 | 0411491154" className="hover:text-accent transition-colors">0414 053 773 | 0411 491 154</a>
                 </div>
               </div>
               <div className="flex items-start gap-3">

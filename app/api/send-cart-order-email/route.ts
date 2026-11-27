@@ -249,7 +249,7 @@ const { error: dbErr } = await supabase.from("orders").insert({
       ${itemsTable}
       <div style="margin-top:16px;padding-top:16px;border-top:1px solid #e5e7eb;">${totalsHtml}</div>
       <p style="margin:24px 0 0;font-size:13px;color:#9ca3af;text-align:center;">
-        Questions? Call <a href="tel:0414053773" style="color:#2c3e2d;">0414 053 773</a> or email <a href="mailto:info@tailorobe.com.au" style="color:#2c3e2d;">info@tailorobe.com.au</a>
+        Questions? Call <a href="tel:0414053773 | 0411491154" style="color:#2c3e2d;">0414 053 773</a> or email <a href="mailto:info@tailorobe.com.au" style="color:#2c3e2d;">info@tailorobe.com.au</a>
       </p>`);
 
     // ── Send emails ───────────────────────────────────────────────────────────

@@ -1,3 +1,4 @@
+
 import type { MetadataRoute } from "next";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -49,10 +50,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.5,
       changeFrequency: "yearly" as const,
     },
+
+    // Black Friday landing page
+    {
+      url: "/black-friday",
+      priority: 0.9,
+      changeFrequency: "daily" as const,
+    },
   ];
 
   return routes.map((route) => ({
     url: `${baseUrl}${route.url}`,
+    lastModified: new Date(),
     changeFrequency: route.changeFrequency,
     priority: route.priority,
   }));

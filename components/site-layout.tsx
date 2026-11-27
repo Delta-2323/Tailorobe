@@ -99,56 +99,83 @@ export function SiteLayout({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="min-h-screen flex flex-col selection:bg-accent selection:text-primary">
-     {/* Top Bar */}
-<div className="bg-primary text-primary-foreground text-xs py-2 px-4 hidden md:flex justify-between items-center z-50 relative">
-  <div className="flex items-center gap-6 max-w-7xl mx-auto w-full">
 
-    {/* Locations */}
-    <div className="flex items-center gap-4">
-      <MapPin size={14} className="shrink-0" />
 
-      <a
-        href="https://www.google.com/maps/search/?api=1&query=Shop+3%2F196+Marion+Road+West+Richmond+Adelaide+SA+5033"
-        target="_blank"
-        rel="noopener noreferrer"
-        className="hover:text-accent transition-colors"
-      >
-        <span className="font-semibold text-accent">West Richmond</span>
-      </a>
+      {/* Top Bar */}
+      <div className="bg-primary text-primary-foreground text-xs py-2 px-6 hidden md:block z-50 relative">
+        <div className="top-bar-inner">
 
-      <span className="text-primary-foreground/30">|</span>
+          {/* LEFT: Store Locations */}
+          <div className="flex items-center gap-4 justify-self-start whitespace-nowrap">
+            <MapPin size={14} className="shrink-0" />
 
-      <a
-        href="https://www.google.com/maps/search/?api=1&query=2%2F117+Walkerville+Terrace+Walkerville+SA+5081"
-        target="_blank"
-        rel="noopener noreferrer"
-        className="hover:text-accent transition-colors"
-      >
-        <span className="font-semibold text-accent">Walkerville</span>
-        <span className="ml-1 text-primary-foreground/60">(New Branch)</span>
-      </a>
-    </div>
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=Shop+3%2F196+Marion+Road+West+Richmond+Adelaide+SA+5033"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-accent transition-colors"
+            >
+              <span className="font-semibold text-accent">West Richmond</span>
+            </a>
 
-    {/* Phone */}
-    <a
-      href="tel:0414053773"
-      className="flex items-center gap-2 shrink-0 hover:text-accent transition-colors"
-    >
-      <Phone size={14} />
-      0414 053 773
-    </a>
+            <span className="text-primary-foreground/30">|</span>
 
-    {/* Email */}
-    <a
-      href="mailto:info@tailorobe.com.au"
-      className="flex items-center gap-2 ml-auto shrink-0 hover:text-accent transition-colors"
-    >
-      <Mail size={14} />
-      info@tailorobe.com.au
-    </a>
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=2%2F117+Walkerville+Terrace+Walkerville+SA+5081"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-accent transition-colors"
+            >
+              <span className="font-semibold text-accent">Walkerville</span>
+              <span className="ml-1 text-primary-foreground/60">(New Branch)</span>
+            </a>
+          </div>
 
-  </div>
-</div>
+          {/* CENTRE: Black Friday Sale */}
+          <div className="top-bar-sale">
+            <Link
+              href="/black-friday"
+              className="text-accent font-bold tracking-widest whitespace-nowrap black-friday-moving hover:text-white transition-colors"
+            >
+              BLACK FRIDAY SALE !!!
+            </Link>
+          </div>
+
+          {/* RIGHT: Phone Numbers and Email */}
+          <div className="flex items-center gap-3 justify-self-end whitespace-nowrap">
+
+            <a
+              href="tel:0414053773 | 0411491154"
+              className="flex items-center gap-1 hover:text-accent transition-colors"
+            >
+              <Phone size={13} />
+              0414 053 773
+            </a>
+
+            <span className="text-primary-foreground/30">|</span>
+
+            <a
+              href="tel:0411491154"
+              className="hover:text-accent transition-colors"
+            >
+              0411 491 154
+            </a>
+
+            <span className="text-primary-foreground/30">|</span>
+
+            <a
+              href="mailto:info@tailorobe.com.au"
+              className="flex items-center gap-1 hover:text-accent transition-colors"
+            >
+              <Mail size={13} />
+              info@tailorobe.com.au
+            </a>
+
+          </div>
+
+        </div>
+      </div>
+
       {/* Navigation */}
       <header
         className={cn(
@@ -430,7 +457,7 @@ export function SiteLayout({ children }: { children: React.ReactNode }) {
                 </span>
 
                 <a
-                  href="tel:0414053773"
+                  href="tel:0414053773 | 0411491154"
                   className="hover:text-accent transition-colors"
                 >
                   0414 053 773

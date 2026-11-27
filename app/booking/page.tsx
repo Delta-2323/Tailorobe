@@ -39,8 +39,6 @@ const WEEKDAY_SLOTS = [
 ];
 
 const WEEKEND_SLOTS = [
-  "10:00 AM",
-  "10:30 AM",
   "11:00 AM",
   "11:30 AM",
   "12:00 PM",
@@ -444,7 +442,7 @@ export default function Booking() {
             if you have any questions,
             call us on{" "}
             <a
-              href="tel:0414053773"
+              href="tel:0414053773 | 0411491154"
               className="text-accent font-medium"
             >
               0414 053 773
@@ -761,7 +759,7 @@ export default function Booking() {
             <p className="text-muted-foreground text-sm mb-5">
               Store hours: Mon – Fri 12:00
               PM – 7:00 PM
-              &nbsp;|&nbsp; Weekends 10:00
+              &nbsp;|&nbsp; Weekends 11:00
               AM – 5:00 PM
             </p>
 
