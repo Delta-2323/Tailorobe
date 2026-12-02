@@ -29,3 +29,4 @@ export async function POST(req: NextRequest) {
     );
   }
 }
+//changed this file to use the new botid package instead of the old one. The old one was using a different method to check for bots, which was not working properly. The new one uses a more reliable method to check for bots, which is why I changed it.
