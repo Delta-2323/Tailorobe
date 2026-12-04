@@ -51,9 +51,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "yearly" as const,
     },
 
-    // Black Friday landing page
+    // summer sale landing page
     {
-      url: "/black-friday",
+      url: "/summer-sale",
       priority: 0.9,
       changeFrequency: "daily" as const,
     },

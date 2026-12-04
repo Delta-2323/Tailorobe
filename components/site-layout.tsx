@@ -131,13 +131,13 @@ export function SiteLayout({ children }: { children: React.ReactNode }) {
             </a>
           </div>
 
-          {/* CENTRE: Black Friday Sale */}
+          {/* CENTRE: Summer Sale */}
           <div className="top-bar-sale">
             <Link
-              href="/black-friday"
-              className="text-accent font-bold tracking-widest whitespace-nowrap black-friday-moving hover:text-white transition-colors"
+              href="/summer-sale"
+              className="text-accent font-bold tracking-widest whitespace-nowrap summer-sale-moving hover:text-white transition-colors"
             >
-              BLACK FRIDAY SALE !!!
+              SUMMER SALE !!!
             </Link>
           </div>
 

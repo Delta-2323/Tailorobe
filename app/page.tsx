@@ -171,22 +171,22 @@ function ScrollMorphHero() {
 }
 
 export default function Home() {
-  const [blackFridayOpen, setBlackFridayOpen] = useState(false);
+  const [summerSaleOpen, setSummerSaleOpen] = useState(false);
 
   useEffect(() => {
     const timer = window.setTimeout(() => {
-      setBlackFridayOpen(true);
+      setSummerSaleOpen(true);
     }, 2000);
 
     return () => window.clearTimeout(timer);
   }, []);
 
   useEffect(() => {
-    if (!blackFridayOpen) return;
+    if (!summerSaleOpen) return;
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
-        setBlackFridayOpen(false);
+        setSummerSaleOpen(false);
       }
     };
 
@@ -195,42 +195,28 @@ export default function Home() {
     return () => {
       document.removeEventListener("keydown", handleKeyDown);
     };
-  }, [blackFridayOpen]);
+  }, [summerSaleOpen]);
 
   return (
     <div className="relative w-full overflow-x-hidden">
       <ScrollMorphHero />
 
-      {/*
-        SUMMER SALE POPUP
-        Temporarily disabled. Original Summer Sale code can be
-        kept here for future use.
-      */}
+      {/* SUMMER SALE POPUP */}
 
-      {/*
       <AnimatePresence>
         {summerSaleOpen && (
-          ... Original Summer Sale popup ...
-        )}
-      </AnimatePresence>
-      */}
-
-      {/* BLACK FRIDAY SALE POPUP */}
-
-      <AnimatePresence>
-        {blackFridayOpen && (
           <motion.div
             className="fixed inset-0 z-[9999] flex items-center justify-center overflow-y-auto bg-[#07110c]/75 p-3 backdrop-blur-md sm:p-6"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.6, ease: "easeOut" }}
-            onClick={() => setBlackFridayOpen(false)}
+            onClick={() => setSummerSaleOpen(false)}
           >
             <motion.section
               role="dialog"
               aria-modal="true"
-              aria-labelledby="black-friday-title"
+              aria-labelledby="summer-sale-title"
               onClick={(event) => event.stopPropagation()}
               initial={{ opacity: 0, y: 35, scale: 0.92, rotateX: 5 }}
               animate={{ opacity: 1, y: 0, scale: 1, rotateX: 0 }}
@@ -244,18 +230,16 @@ export default function Home() {
               className="relative my-auto grid w-full max-w-4xl overflow-hidden rounded-2xl border border-[#d6bd8b]/50 bg-[#f7f3eb] text-[#202c25] shadow-[0_35px_100px_rgba(0,0,0,0.45)] sm:grid-cols-[0.95fr_1.05fr]"
             >
               {/* Close Button */}
-
               <button
                 type="button"
-                aria-label="Close Black Friday sale popup"
-                onClick={() => setBlackFridayOpen(false)}
+                aria-label="Close Summer Sale popup"
+                onClick={() => setSummerSaleOpen(false)}
                 className="absolute right-3 top-3 z-20 flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-black/25 text-2xl text-white backdrop-blur-md transition duration-200 hover:rotate-90 hover:bg-black/50 focus:outline-none focus:ring-2 focus:ring-[#d6bd8b] sm:right-4 sm:top-4"
               >
                 &times;
               </button>
 
               {/* Editorial Image Panel */}
-
               <div className="group relative flex min-h-[220px] flex-col justify-end overflow-hidden bg-[#17251e] px-7 pb-7 pt-12 text-white sm:min-h-[480px] sm:px-9 sm:pb-10">
                 <motion.img
                   src="https://images.unsplash.com/photo-1593030761757-71fae45fa0e7?q=85&w=1200&auto=format&fit=crop"
@@ -289,7 +273,7 @@ export default function Home() {
                   transition={{ duration: 0.55, delay: 0.18 }}
                 >
                   <p className="mb-3 text-[9px] font-medium uppercase tracking-[0.38em] text-[#e5d1a7]">
-                    Exclusive Event
+                    Seasonal Collection
                   </p>
 
                   <span className="block text-2xl font-semibold tracking-[0.22em] sm:text-3xl">
@@ -302,11 +286,9 @@ export default function Home() {
                 </motion.div>
               </div>
 
-              {/* Black Friday Sale Message */}
-
+              {/* Summer Sale Message */}
               <div className="relative flex flex-col items-start justify-center overflow-hidden px-7 py-9 sm:px-10 sm:py-14">
                 <div className="pointer-events-none absolute -right-16 -top-16 h-44 w-44 rounded-full border border-[#b59a68]/20" />
-
                 <div className="pointer-events-none absolute -right-8 -top-8 h-28 w-28 rounded-full border border-[#b59a68]/20" />
 
                 <motion.div
@@ -332,11 +314,11 @@ export default function Home() {
                     className="mb-4 flex items-center gap-3 text-[9px] font-semibold uppercase tracking-[0.3em] text-[#88734e]"
                   >
                     <span className="h-px w-7 bg-[#b59a68]" />
-                    Exclusive Offers
+                    Special Seasonal Offer
                   </motion.p>
 
                   <motion.h2
-                    id="black-friday-title"
+                    id="summer-sale-title"
                     variants={{
                       hidden: { opacity: 0, y: 16 },
                       show: { opacity: 1, y: 0 },
@@ -344,10 +326,10 @@ export default function Home() {
                     transition={{ duration: 0.5, ease: "easeOut" }}
                     className="font-display text-[2.65rem] leading-[1.03] tracking-[-0.045em] sm:text-6xl"
                   >
-                    Black Friday
+                    Summer Sale
                     <br />
                     <span className="font-normal italic text-[#9a8051]">
-                      Sale is here.
+                      is here.
                     </span>
                   </motion.h2>
 
@@ -359,13 +341,12 @@ export default function Home() {
                     transition={{ duration: 0.45 }}
                     className="my-5 max-w-sm text-sm leading-7 text-[#64665e] sm:my-6"
                   >
-                    This Black Friday, discover exceptional bespoke tailoring.
-                    Refresh your wardrobe with refined fits, premium fabrics
-                    and timeless style, tailored exclusively around you.
+                    Step into summer in style. Discover beautifully tailored suits,
+                    premium fabrics and refined details, crafted to make every
+                    occasion special. Visit Tailorobe and find your perfect fit.
                   </motion.p>
 
                   {/* Booking Button */}
-
                   <motion.div
                     variants={{
                       hidden: { opacity: 0, y: 12 },
@@ -376,15 +357,11 @@ export default function Home() {
                   >
                     <Link
                       href="/booking"
-                      onClick={() => setBlackFridayOpen(false)}
+                      onClick={() => setSummerSaleOpen(false)}
                       className="group relative flex min-h-[54px] w-full items-center justify-center gap-3 overflow-hidden bg-[#24362b] px-5 py-4 text-center text-[10px] font-semibold tracking-[0.16em] text-[#fffaf0] transition-colors duration-300 hover:bg-[#354c3c] focus:outline-none focus:ring-2 focus:ring-[#b59a68] focus:ring-offset-2"
                     >
                       <span className="absolute inset-y-0 -left-1/2 w-1/3 skew-x-[-22deg] bg-white/10 transition-all duration-700 group-hover:left-[120%]" />
-
-                      <span className="relative">
-                        BOOK YOUR FITTING
-                      </span>
-
+                      <span className="relative">BOOK YOUR FITTING</span>
                       <ArrowRight
                         size={16}
                         className="relative transition-transform duration-300 group-hover:translate-x-1.5"
@@ -393,7 +370,6 @@ export default function Home() {
                   </motion.div>
 
                   {/* Maybe Later */}
-
                   <motion.button
                     type="button"
                     variants={{
@@ -401,7 +377,7 @@ export default function Home() {
                       show: { opacity: 1 },
                     }}
                     transition={{ duration: 0.4 }}
-                    onClick={() => setBlackFridayOpen(false)}
+                    onClick={() => setSummerSaleOpen(false)}
                     className="mt-4 w-full py-2 text-center text-[11px] text-[#77776f] underline decoration-[#b8ad9b] underline-offset-4 transition-colors hover:text-[#24362b]"
                   >
                     Maybe later

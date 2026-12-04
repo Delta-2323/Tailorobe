@@ -91,22 +91,24 @@
     @apply bg-clip-text text-transparent bg-gradient-to-r from-[#c9a85c] to-[#e6d08c];
   }
 }
-@keyframes blackFridayBounce {
+
+@keyframes summerSaleBounce {
   0% {
-    transform: translateX(-400px);
+    transform: translateX(-300px);
   }
   50% {
-    transform: translateX(400px);
+    transform: translateX(300px);
   }
   100% {
-    transform: translateX(-400px);
+    transform: translateX(-300px);
   }
 }
 
-.black-friday-moving {
+.summer-sale-moving {
   display: inline-block;
-  animation: blackFridayBounce 10s ease-in-out infinite;
+  animation: summerSaleBounce 10s ease-in-out infinite;
 }
+
 /* Top Bar Layout */
 .top-bar-inner {
   display: flex;

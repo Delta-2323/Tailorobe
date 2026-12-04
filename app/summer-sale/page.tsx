@@ -1,25 +1,24 @@
-
 import Link from "next/link";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Black Friday 2026 Adelaide | Tailorobe Bespoke Tailors",
+  title: "Summer Sale 2026 Adelaide | Tailorobe Bespoke Tailors",
   description:
-    "Discover Black Friday at Tailorobe Bespoke Tailors in Adelaide. Explore made-to-measure suits, bespoke tailoring and book your fitting at our stores.",
+    "Discover the Summer Sale at Tailorobe Bespoke Tailors in Adelaide. Explore made-to-measure suits, bespoke tailoring and book your fitting at our stores.",
   alternates: {
-    canonical: "https://tailorobe.com.au/black-friday",
+    canonical: "https://tailorobe.com.au/summer-sale",
   },
   openGraph: {
-    title: "Black Friday 2026 | Tailorobe Bespoke Tailors",
+    title: "Summer Sale 2026 | Tailorobe Bespoke Tailors",
     description:
-      "Explore Black Friday at Tailorobe. Discover bespoke tailoring and made-to-measure style in Adelaide.",
-    url: "https://tailorobe.com.au/black-friday",
+      "Explore the Summer Sale at Tailorobe. Discover bespoke tailoring and made-to-measure style in Adelaide.",
+    url: "https://tailorobe.com.au/summer-sale",
     siteName: "Tailorobe Bespoke Tailors",
     type: "website",
   },
 };
 
-export default function BlackFridayPage() {
+export default function SummerSalePage() {
   return (
     <main className="bg-background text-foreground">
       {/* Hero */}
@@ -35,15 +34,15 @@ export default function BlackFridayPage() {
           </p>
 
           <h1 className="font-display text-4xl font-bold uppercase tracking-wider md:text-6xl lg:text-7xl">
-            Black Friday
+            Summer Sale
             <span className="mt-3 block text-accent">2026</span>
           </h1>
 
           <div className="mx-auto my-8 h-px w-24 bg-accent" />
 
           <p className="mx-auto max-w-2xl text-base leading-8 text-white/80 md:text-lg">
-            Make your next occasion unforgettable. Discover refined style,
-            made-to-measure suits and bespoke tailoring at Tailorobe.
+            Step into summer in style. Discover refined style, made-to-measure
+            suits and bespoke tailoring at Tailorobe.
           </p>
 
           <div className="mt-10 flex flex-col justify-center gap-4 sm:flex-row">
@@ -67,7 +66,7 @@ export default function BlackFridayPage() {
       {/* Introduction */}
       <section className="mx-auto max-w-6xl px-6 py-20 text-center">
         <p className="mb-3 text-xs font-bold uppercase tracking-[0.3em] text-accent">
-          Black Friday at Tailorobe
+          Summer at Tailorobe
         </p>
 
         <h2 className="font-display text-3xl font-bold md:text-4xl">
@@ -207,7 +206,7 @@ export default function BlackFridayPage() {
         </p>
 
         <h2 className="font-display text-3xl font-bold md:text-4xl">
-          Your Next Look Starts Here
+          Your Summer Look Starts Here
         </h2>
 
         <p className="mx-auto mt-5 max-w-xl leading-7 text-white/75">
