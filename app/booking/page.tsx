@@ -333,59 +333,43 @@ export default function Booking() {
       /*
        * Send email notification.
        */
-      fetch("/api/send-booking-email", {
-        method: "POST",
+     
+const emailResponse = await fetch("/api/send-booking-email", {
+  method: "POST",
+  headers: {
+    "Content-Type": "application/json",
+  },
+  body: JSON.stringify({
+    customerName: form.customerName,
+    customerPhone: form.customerPhone,
+    customerEmail: form.customerEmail || undefined,
+    serviceType: form.serviceType,
+    locationType: form.locationType,
+    storeLocation:
+      form.locationType === "store"
+        ? selectedStore?.address
+        : undefined,
+    remoteLocation:
+      form.locationType === "remote"
+        ? form.remoteLocation || undefined
+        : undefined,
+    appointmentDate: form.appointmentDate,
+    appointmentTime: form.appointmentTime,
+    notes: form.notes || undefined,
+  }),
+});
 
-        headers: {
-          "Content-Type":
-            "application/json",
-        },
+if (emailResponse.ok) {
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({
+    event: "booking_success",
+  });
+} else {
+  console.warn("Booking email notification failed");
+}
 
-        body: JSON.stringify({
-          customerName:
-            form.customerName,
+setSubmitted(true);
 
-          customerPhone:
-            form.customerPhone,
-
-          customerEmail:
-            form.customerEmail ||
-            undefined,
-
-          serviceType:
-            form.serviceType,
-
-          locationType:
-            form.locationType,
-
-          storeLocation:
-            form.locationType === "store"
-              ? selectedStore?.address
-              : undefined,
-
-          remoteLocation:
-            form.locationType === "remote"
-              ? form.remoteLocation ||
-                undefined
-              : undefined,
-
-          appointmentDate:
-            form.appointmentDate,
-
-          appointmentTime:
-            form.appointmentTime,
-
-          notes:
-            form.notes || undefined,
-        }),
-      }).catch((err) =>
-        console.warn(
-          "Email notification failed (non-blocking):",
-          err
-        )
-      );
-
-      setSubmitted(true);
     } catch {
       toast({
         title: "Error",
