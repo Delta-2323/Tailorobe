@@ -44,18 +44,30 @@ export default function Contact() {
         message: form.message,
       });
 
-      // 2. Send emails — notify store + auto-reply to customer
-      await fetch("/api/send-contact-email", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: form.name,
-          email: form.email,
-          phone: form.phone,
-          subject: form.subject,
-          message: form.message,
-        }),
-      });
+    
+// 2. Send emails — notify store + auto-reply to customer
+const emailResponse = await fetch("/api/send-contact-email", {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({
+    name: form.name,
+    email: form.email,
+    phone: form.phone,
+    subject: form.subject,
+    message: form.message,
+  }),
+});
+
+// 3. Track successful contact submission in Google Tag Manager
+if (emailResponse.ok) {
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({
+    event: "contact_success",
+  });
+} else {
+  console.warn("Contact email notification failed");
+}
+
 
       toast({
         title: "Message Sent",
