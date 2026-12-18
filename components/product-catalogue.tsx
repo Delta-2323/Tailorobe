@@ -153,22 +153,58 @@ function ProductCard({
 
         <div className="mt-auto pt-6">
           {/* Pricing summary */}
-          <div className="mb-4 rounded-xl border border-primary/10 bg-primary/[0.04] px-4 py-3">
-            <p className="text-sm font-semibold text-primary">
-              Ready-Made from ${startingPrice.toFixed(0)}
-            </p>
-            <p className="mt-1 text-xs leading-5 text-muted-foreground">
-                Select size &amp; fit on the product page
-            </p>
-            {product.threePieceAvailable && (
-  <p className="mt-2 text-xs font-semibold text-accent">
-    Three-piece suit option +$150
-    <span className="block mt-1 font-normal text-muted-foreground">
-      Includes tailored vest
-    </span>
-  </p>
-)}
-          </div>
+         
+{/* Pricing summary */}
+<div className="mb-4">
+  {product.category === "Suits" ? (
+    <div className="grid grid-cols-2 gap-2">
+      {/* Ready-Made */}
+      <div className="rounded-xl border border-primary/20 bg-primary/[0.04] px-3 py-3">
+        <p className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
+          Ready-Made
+        </p>
+        <p className="mt-1 text-xl font-bold text-primary">
+          $450
+        </p>
+        <p className="mt-1 text-[10px] text-muted-foreground">
+          Ready to wear
+        </p>
+      </div>
+
+      {/* Custom / Bespoke */}
+      <div className="rounded-xl border border-accent/30 bg-accent/[0.05] px-3 py-3">
+        <p className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
+          Custom / Bespoke
+        </p>
+        <p className="mt-1 text-xl font-bold text-primary">
+          $699
+        </p>
+        <p className="mt-1 text-[10px] text-muted-foreground">
+          Made to measure
+        </p>
+      </div>
+    </div>
+  ) : (
+    <div className="rounded-xl border border-primary/10 bg-primary/[0.04] px-4 py-3">
+      <p className="text-sm font-semibold text-primary">
+        Ready-Made from ${startingPrice.toFixed(0)}
+      </p>
+      <p className="mt-1 text-xs leading-5 text-muted-foreground">
+        Select size &amp; fit on the product page
+      </p>
+    </div>
+  )}
+
+  {product.threePieceAvailable && product.category === "Suits" && (
+    <p className="mt-2 text-xs font-semibold text-accent">
+      Three-piece suit option +$150
+      <span className="block mt-1 font-normal text-muted-foreground">
+        Includes tailored vest
+      </span>
+    </p>
+  )}
+</div>
+
 
           {/* View Details — primary CTA */}
           <Link
