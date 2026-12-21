@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useCart } from "@/hooks/useCart";
+import Image from "next/image";
 
 function IconInstagram({ size = 20 }: { size?: number }) {
   return (
@@ -103,6 +104,11 @@ export function SiteLayout({ children }: { children: React.ReactNode }) {
 
       {/* Top Bar */}
       <div className="bg-primary text-primary-foreground text-xs py-2 px-6 hidden md:block z-50 relative">
+        <div className="christmas-lights" aria-hidden="true">
+  {Array.from({ length: 24 }).map((_, i) => (
+    <span key={i} />
+  ))}
+</div>
         <div className="top-bar-inner">
 
           {/* LEFT: Store Locations */}
@@ -187,11 +193,11 @@ export function SiteLayout({ children }: { children: React.ReactNode }) {
       >
         <div className="max-w-[1800px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12 xl:px-20 2xl:px-24">
           <div className="flex justify-between items-center h-20 md:h-24 lg:h-24 xl:h-20">
-            <Link href="/" className="flex items-center gap-3 group">
-              <span className="font-display text-lg md:text-xl lg:text-xl xl:text-2xl font-bold tracking-wider text-primary">
-                TAILOROBE BESPOKE TAILORS
-              </span>
-            </Link>
+          <Link href="/" className="flex items-center gap-3 group">
+  <span className="font-display text-lg md:text-xl lg:text-xl xl:text-2xl font-bold tracking-wider text-primary">
+    TAILOROBE BESPOKE TAILORS
+  </span>
+</Link>
 
             {/* Desktop Nav */}
             <nav className="hidden md:flex items-center gap-5 lg:gap-6 xl:gap-8 2xl:gap-10">
@@ -206,7 +212,20 @@ export function SiteLayout({ children }: { children: React.ReactNode }) {
                       : "text-foreground"
                   )}
                 >
-                  {link.label}
+                 {link.label === "Home" ? (
+  <span className="relative inline-block">
+    Home
+    <Image
+      src="/christmas_hat.png"
+      alt=""
+      width={35}
+      height={35}
+      className="absolute -top-6 -left-4 w-8 h-8 object-contain rotate-[-30deg] pointer-events-none"
+    />
+  </span>
+) : (
+  link.label
+)}
 
                   <span
                     className={cn(
@@ -274,7 +293,20 @@ export function SiteLayout({ children }: { children: React.ReactNode }) {
                     : "text-foreground"
                 )}
               >
-                {link.label}
+                {link.label === "Home" ? (
+  <span className="relative inline-block">
+    Home
+    <Image
+      src="/christmas_hat.png"
+      alt=""
+      width={35}
+      height={35}
+      className="absolute -top-5 -left-5 w-8 h-8 object-contain rotate-[-15deg] pointer-events-none"
+/>
+  </span>
+) : (
+  link.label
+)}
               </Link>
             ))}
 

@@ -67,6 +67,20 @@ function ScrollMorphHero() {
 
   return (
     <section className="relative min-h-[620px] h-[88svh] sm:h-[85vh] flex items-center justify-center overflow-hidden px-4">
+            {/* Christmas Wreath */}
+      <motion.div
+        initial={{ opacity: 0, scale: 0.8 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 1, delay: 0.5 }}
+        className="absolute top-8 right-6 sm:top-12 sm:right-12 z-20 pointer-events-none"
+      >
+        <img
+          src="/christmas_wreath.png"
+          alt=""
+          aria-hidden="true"
+          className="w-16 h-16 sm:w-24 sm:h-24 object-contain drop-shadow-lg"
+        />
+      </motion.div>
       <motion.div
         className="absolute inset-0 z-0"
         style={{

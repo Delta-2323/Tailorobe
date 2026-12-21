@@ -3,6 +3,7 @@ import Script from "next/script";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Analytics } from "@vercel/analytics/next";
 import { GoogleAnalytics } from "@next/third-parties/google";
+import ChristmasEffects from "@/components/ChristmasEffects";
 
 import "./globals.css";
 
@@ -477,8 +478,11 @@ export default function RootLayout({
 
         {/* Website */}
         <Providers>
-          <SiteLayout>{children}</SiteLayout>
-        </Providers>
+  <SiteLayout>
+    {children}
+    <ChristmasEffects />
+  </SiteLayout>
+</Providers>
 
         {/* Vercel Analytics */}
         <Analytics />
